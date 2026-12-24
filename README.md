@@ -30,18 +30,18 @@ A complete backend development setup and command reference using **Bun, TypeScri
 
 ## 1. Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Bun | JavaScript Runtime & Package Manager |
-| TypeScript | Static Type Checking |
-| Express.js 5 | Backend Framework |
-| PostgreSQL | Relational Database |
-| Drizzle ORM | TypeScript ORM |
-| Drizzle Kit | Database Migration |
-| pg | PostgreSQL Driver |
-| dotenv | Environment Variables |
-| Biome | Formatting & Linting |
-| tsx | TypeScript Development Runtime |
+| Technology   | Purpose                              |
+| ------------ | ------------------------------------ |
+| Bun          | JavaScript Runtime & Package Manager |
+| TypeScript   | Static Type Checking                 |
+| Express.js 5 | Backend Framework                    |
+| PostgreSQL   | Relational Database                  |
+| Drizzle ORM  | TypeScript ORM                       |
+| Drizzle Kit  | Database Migration                   |
+| pg           | PostgreSQL Driver                    |
+| dotenv       | Environment Variables                |
+| Biome        | Formatting & Linting                 |
+| tsx          | TypeScript Development Runtime       |
 
 ---
 
@@ -199,22 +199,22 @@ Create `tsconfig.json`:
 
 ```json
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "NodeNext",
-    "types": ["node"],
-    "outDir": "./dist",
-    "rootDir": ".",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true
-  },
-  "include": ["src/**/*", "drizzle.config.ts"],
-  "exclude": ["node_modules", "dist"]
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "NodeNext",
+		"types": ["node"],
+		"outDir": "./dist",
+		"rootDir": ".",
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true
+	},
+	"include": ["src/**/*", "drizzle.config.ts"],
+	"exclude": ["node_modules", "dist"]
 }
 ```
 
@@ -304,17 +304,17 @@ import { defineConfig } from "drizzle-kit";
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is missing!");
+	throw new Error("DATABASE_URL is missing!");
 }
 
 export default defineConfig({
-  out: "./drizzle",
-  schema: "./src/db/schema",
-  dialect: "postgresql",
+	out: "./drizzle",
+	schema: "./src/db/schema",
+	dialect: "postgresql",
 
-  dbCredentials: {
-    url: databaseUrl,
-  },
+	dbCredentials: {
+		url: databaseUrl,
+	},
 });
 ```
 
@@ -327,10 +327,10 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { env } from "../config/env";
 
 export const db = drizzle({
-  connection: {
-    connectionString: env.DATABASE_URL,
-  },
-  logger: true,
+	connection: {
+		connectionString: env.DATABASE_URL,
+	},
+	logger: true,
 });
 ```
 
@@ -343,31 +343,30 @@ export const db = drizzle({
 Example: `src/db/schema/users.ts`
 
 ```ts
-import {
-  integer,
-  pgTable,
-  timestamp,
-  varchar,
-} from "drizzle-orm/pg-core";
+import { integer, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const usersTable = pgTable("users", {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+	id: integer().primaryKey().generatedAlwaysAsIdentity(),
 
-  name: varchar({ length: 255 }).notNull(),
+	name: varchar({ length: 255 }).notNull(),
 
-  age: integer().notNull(),
+	age: integer().notNull(),
 
-  email: varchar({ length: 255 }).notNull().unique(),
+	email: varchar({ length: 255 }).notNull().unique(),
 
-  phone: varchar({ length: 20 }).notNull().unique(),
+	phone: varchar({ length: 20 }).notNull().unique(),
 
-  createdAt: timestamp("created_at", {
-    withTimezone: true,
-  }).notNull().defaultNow(),
+	createdAt: timestamp("created_at", {
+		withTimezone: true,
+	})
+		.notNull()
+		.defaultNow(),
 
-  updatedAt: timestamp("updated_at", {
-    withTimezone: true,
-  }).notNull().defaultNow(),
+	updatedAt: timestamp("updated_at", {
+		withTimezone: true,
+	})
+		.notNull()
+		.defaultNow(),
 });
 ```
 
@@ -451,22 +450,20 @@ Database Updated
 
 ```ts
 const result = await db
-  .insert(usersTable)
-  .values({
-    name: "John Doe",
-    age: 25,
-    email: "john@example.com",
-    phone: "01712345678",
-  })
-  .returning();
+	.insert(usersTable)
+	.values({
+		name: "John Doe",
+		age: 25,
+		email: "john@example.com",
+		phone: "01712345678",
+	})
+	.returning();
 ```
 
 ### READ — Get All Users
 
 ```ts
-const users = await db
-  .select()
-  .from(usersTable);
+const users = await db.select().from(usersTable);
 ```
 
 ### READ — Get User by ID
@@ -474,52 +471,46 @@ const users = await db
 ```ts
 import { eq } from "drizzle-orm";
 
-const user = await db
-  .select()
-  .from(usersTable)
-  .where(eq(usersTable.id, 1));
+const user = await db.select().from(usersTable).where(eq(usersTable.id, 1));
 ```
 
 ### UPDATE — Update User
 
 ```ts
 await db
-  .update(usersTable)
-  .set({
-    name: "Updated Name",
-  })
-  .where(eq(usersTable.id, 1))
-  .returning();
+	.update(usersTable)
+	.set({
+		name: "Updated Name",
+	})
+	.where(eq(usersTable.id, 1))
+	.returning();
 ```
 
 ### DELETE — Delete User
 
 ```ts
-await db
-  .delete(usersTable)
-  .where(eq(usersTable.id, 1))
-  .returning();
+await db.delete(usersTable).where(eq(usersTable.id, 1)).returning();
 ```
 
 ---
 
 ## 13. Development Commands
 
-| Command | Description |
-|---|---|
-| `bun install` | Install all dependencies |
-| `bun add package-name` | Install production dependency |
+| Command                   | Description                    |
+| ------------------------- | ------------------------------ |
+| `bun install`             | Install all dependencies       |
+| `bun add package-name`    | Install production dependency  |
 | `bun add -d package-name` | Install development dependency |
-| `bun remove package-name` | Remove dependency |
-| `bun update` | Update dependencies |
-| `bun pm ls` | List installed packages |
-| `bun run dev` | Start development server |
-| `bun run check` | Run Biome checks |
-| `bun run check:write` | Apply Biome fixes |
-| `bun run format` | Format source code |
-| `bun run lint` | Run linting |
-| `bun run build` | Build TypeScript project |
-| `bun run start` | Start production server |
+| `bun remove package-name` | Remove dependency              |
+| `bun update`              | Update dependencies            |
+| `bun pm ls`               | List installed packages        |
+| `bun run dev`             | Start development server       |
+| `bun run check`           | Run Biome checks               |
+| `bun run check:write`     | Apply Biome fixes              |
+| `bun run format`          | Format source code             |
+| `bun run lint`            | Run linting                    |
+| `bun run build`           | Build TypeScript project       |
+| `bun run start`           | Start production server        |
 
 ---
 
@@ -635,20 +626,20 @@ git push -u origin main
 
 ```json
 {
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "start": "bun dist/src/server.js",
-    "build": "tsc",
-    "check": "biome check .",
-    "check:write": "biome check --write .",
-    "format": "biome format --write .",
-    "lint": "biome lint .",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
-    "db:pull": "drizzle-kit pull"
-  }
+	"scripts": {
+		"dev": "tsx watch src/server.ts",
+		"start": "bun dist/src/server.js",
+		"build": "tsc",
+		"check": "biome check .",
+		"check:write": "biome check --write .",
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:push": "drizzle-kit push",
+		"db:studio": "drizzle-kit studio",
+		"db:pull": "drizzle-kit pull"
+	}
 }
 ```
 

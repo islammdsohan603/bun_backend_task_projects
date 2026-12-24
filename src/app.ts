@@ -5,8 +5,8 @@ import express, { type Request, type Response } from "express";
 export const app = express();
 
 const corsOptions = {
-  origin: "http://localhost:3000",
-  optionsSuccessStatus: 200,
+	origin: "http://localhost:3000",
+	optionsSuccessStatus: 200,
 };
 
 app.use(cors(corsOptions));
@@ -18,9 +18,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (_req: Request, res: Response) => {
-  res.status(200).json({
-    success: true,
-    message: "SERVER IS RUNNING NOW",
-    author: "MD. SOHAN SOFTWARE ENG",
-  });
+	res.status(200).json({
+		success: true,
+		message: "SERVER IS RUNNING NOW",
+		author: "MD. SOHAN SOFTWARE ENG",
+	});
 });
