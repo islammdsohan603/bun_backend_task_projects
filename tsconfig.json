@@ -1,9 +1,10 @@
 {
 	"compilerOptions": {
-		"target": "esnext",
-		"module": "nodenext",
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 
-		"types": ["node"],
+		"types": ["node", "bun"],
 
 		"outDir": "./dist",
 		"rootDir": "./src",

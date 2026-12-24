@@ -5,6 +5,7 @@ export const usersTable = pgTable("users", {
 	name: varchar({ length: 255 }).notNull(),
 	age: integer().notNull(),
 	email: varchar({ length: 255 }).notNull().unique(),
+	roll: integer().notNull(),
 	phone: varchar({ length: 20 }).unique(),
 	createdAt: timestamp("created_at", { withTimezone: true })
 		.notNull()
