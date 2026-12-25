@@ -4,8 +4,7 @@ import { usersTable } from "./database/schema/users"
 
 const main = async () => {
 	try {
-		const users = await db
-			.select().from(usersTable)
+		const users = await db.select().from(usersTable)
 
 		console.log("Database Connected Successfully")
 		console.log("Inserted User:", users)
