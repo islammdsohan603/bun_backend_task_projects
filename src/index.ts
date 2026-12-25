@@ -1,25 +1,22 @@
-import { eq } from "drizzle-orm"
 import { db } from "./database/db"
 import { usersTable } from "./database/schema/users"
 
 const main = async () => {
 	try {
-		const users = await db.select().from(usersTable)
-		console.log("ALL Users:", users)
+		const users = await db
+			.insert(usersTable)
+			.values({
+				name: "Akbar",
+				email: "akbar@gmail.com",
+				age: 29,
+				roll: 852369,
+			})
+			.returning()
 
-		const [join] = await db
-			.select()
-			.from(usersTable)
-			.where(eq(usersTable.email, "alome@gmail.com"))
-
-		if (!join) {
-			throw new Error("User Data not Found")
-		}
-
-		console.log("Database connected successfully")
-		console.log(join)
+		console.log("Database Connected Successfully")
+		console.log("Inserted User:", users)
 	} catch (error) {
-		console.log(`DataBase for Filed for data ${error}`)
+		console.error("Data Insert Failed:", error)
 		process.exitCode = 1
 	} finally {
 		await db.$client.end()
