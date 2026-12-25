@@ -14,3 +14,7 @@ export const usersTable = pgTable("users", {
 		.notNull()
 		.defaultNow(),
 })
+
+
+export type User =typeof usersTable.$inferSelect
+export type NewUser=typeof usersTable.$inferInsert

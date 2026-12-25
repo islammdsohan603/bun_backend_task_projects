@@ -4,16 +4,8 @@ import { usersTable } from "./database/schema/users"
 
 const main = async () => {
 	try {
-		const [users] = await db
-			.select()
-			.from(usersTable)
-			.where(eq(usersTable.email, "akbar@gmail.com"))
-
-		if (!users) {
-			console.log("User not Found in Database")
-		} else {
-			console.log(users.name)
-		}
+		const users = await db
+			.select().from(usersTable)
 
 		console.log("Database Connected Successfully")
 		console.log("Inserted User:", users)
