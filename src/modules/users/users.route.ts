@@ -8,3 +8,5 @@ usersRoute.get("/", usersController.getAllUsers)
 usersRoute.get("/:id", usersController.getUserById)
 
 usersRoute.post("/", usersController.createUser)
+
+usersRoute.delete("/:id", usersController.deleteUsers)

@@ -59,3 +59,21 @@ export const createUsers = async (payload: NewUser) => {
 		data: user,
 	}
 }
+
+export const deleteUsers = async (id: number) => {
+	const exisitingUsers = await usersRepository.findById(id)
+
+	if (!exisitingUsers) {
+		return {
+			ok: false as const,
+			error: "User not Found!",
+		}
+	}
+
+	await usersRepository.deleteUser(id)
+
+	return {
+		ok: true as const,
+		message: "User deleted Successfully",
+	}
+}

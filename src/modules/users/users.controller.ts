@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express"
+
 import * as userService from "./users.serviec"
 
 // GET ALL USERS
@@ -75,6 +76,40 @@ export const createUser = async (
 			success: true,
 			message: "User created successfully",
 			data: result.data,
+		})
+	} catch (error) {
+		next(error)
+	}
+}
+
+export const deleteUsers = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const id = Number(req.params.id)
+
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
+				success: false,
+				message: "Invaild user ID",
+			})
+		}
+
+		const user = await userService.deleteUsers(id)
+
+		if (!user) {
+			return res.status(404).json({
+				success: false,
+				message: "User not found!",
+			})
+		}
+
+		return res.status(200).json({
+			success: true,
+			message: "user delete successfully!",
+			data: user,
 		})
 	} catch (error) {
 		next(error)
