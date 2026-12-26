@@ -35,5 +35,22 @@ export const updateUser = async (id: number, data: Partial<NewUser>) => {
 		.set(data)
 		.where(eq(usersTable.id, id))
 		.returning()
+
+	if (!user) {
+		throw new Error("Failed to update users")
+	}
+	return user
+}
+
+export const deleteUser = async (id: number) => {
+	const [user] = await db
+		.delete(usersTable)
+		.where(eq(usersTable.id, id))
+		.returning()
+
+	if (!user) {
+		throw new Error("Failed to users delete!")
+	}
+
 	return user
 }
