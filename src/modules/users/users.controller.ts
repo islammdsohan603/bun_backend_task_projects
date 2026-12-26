@@ -1,39 +1,82 @@
-import type { Request, Response } from "express"
-import * as userServiec from "./users.serviec"
+import type { NextFunction, Request, Response } from "express"
+import * as userService from "./users.serviec"
 
-export const findAllusers = async (_req: Request, res: Response) => {
-	const user = await userServiec.findAll()
+// GET ALL USERS
+export const getAllUsers = async (
+	_req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const users = await userService.findAll()
 
-	if (!user) {
-		res.status(404).json({
-			success: false,
-			message: "User Data Not Found!",
+		return res.status(200).json({
+			success: true,
+			message: "Users fetched successfully",
+			data: users,
 		})
+	} catch (error) {
+		next(error)
 	}
-
-	return res.status(200).json({
-		success: true,
-		message: "All Users Data Show in Successfully",
-		data: user,
-	})
 }
 
-// get by id from users
+// GET USER BY ID
+export const getUserById = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const id = Number(req.params.id)
 
-export const findById = async (req: Request, res: Response) => {
-	const id = Number(req.params.id)
-	const users = await userServiec.findById(id)
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
+				success: false,
+				message: "Invalid user ID",
+			})
+		}
 
-	if (!users) {
-		res.status(404).json({
-			success: false,
-			message: "User not Found by this id!",
+		const user = await userService.findById(id)
+
+		if (!user) {
+			return res.status(404).json({
+				success: false,
+				message: "User not found",
+			})
+		}
+
+		return res.status(200).json({
+			success: true,
+			message: "User fetched successfully",
+			data: user,
 		})
+	} catch (error) {
+		next(error)
 	}
+}
 
-	return res.status(200).json({
-		success: false,
-		message: "Finde by Successfully by id",
-		data: users,
-	})
+// CREATE USER
+export const createUser = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const result = await userService.createUsers(req.body)
+
+		if (!result.ok) {
+			return res.status(409).json({
+				success: false,
+				message: result.error,
+			})
+		}
+
+		return res.status(201).json({
+			success: true,
+			message: "User created successfully",
+			data: result.data,
+		})
+	} catch (error) {
+		next(error)
+	}
 }
