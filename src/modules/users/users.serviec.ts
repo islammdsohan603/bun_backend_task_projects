@@ -1,3 +1,4 @@
+import type { NewUser } from "../../database/schema/users"
 import * as usersRepository from "./users.repository"
 import type { CreateInputType } from "./users.validation"
 
@@ -76,4 +77,41 @@ export const deleteUsers = async (id: number) => {
 		ok: true as const,
 		message: "User deleted Successfully",
 	}
+}
+
+export const userUpdateServiec = async (
+	id: number,
+	payload: Partial<NewUser>,
+) => {
+	const existing = await usersRepository.findById(id)
+
+	if (!existing) {
+		return {
+			ok: false as const,
+			reason: "NOT_FOUND" as const,
+			error: "User Not Found",
+		}
+	}
+
+	if (payload.email !== undefined) {
+		const emailOwner = await usersRepository.findByEmail(payload.email)
+		if (emailOwner && emailOwner.id !== id) {
+			return {
+				ok: false as const,
+				reason: "EMAIL_TAKEN" as const,
+				error: "Email already in use",
+			}
+		}
+	}
+
+	const updated = await usersRepository.updateUser(id, payload)
+	if (!updated) {
+		return {
+			ok: false as const,
+			reason: "NOT FOUND",
+			error: "User Not Found!",
+		}
+	}
+
+	return { ok: true as const, data: updated }
 }
