@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express"
-
+import * as z from "zod"
 import * as userService from "./users.serviec"
+import { createUserSchema } from "./users.validation"
 
 // GET ALL USERS
 export const getAllUsers = async (
@@ -63,7 +64,17 @@ export const createUser = async (
 	next: NextFunction,
 ) => {
 	try {
-		const result = await userService.createUsers(req.body)
+		const parsed = createUserSchema.safeParse(req.body)
+		if (!parsed) {
+			res.status(400).json({
+				success: false,
+				message: parsed.error.issues[0]?.message ?? "Validation Error",
+				error: z.flattenError(parsed.error),
+			})
+			return
+		}
+
+		const result = await userService.createUsers(parsed.data)
 
 		if (!result.ok) {
 			return res.status(409).json({
