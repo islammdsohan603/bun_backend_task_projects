@@ -33,9 +33,9 @@ export const createUserSchema = z.strictObject({
 
 // Update User Validation
 export const updateUserSchema = createUserSchema
-	.partial()
+	.exactOptional()
 	.refine((data) => Object.keys(data).length > 0, {
-		error: "At least one field is required for update",
+		error: "must be 1 filed updated",
 	})
 
 // TypeScript Types
