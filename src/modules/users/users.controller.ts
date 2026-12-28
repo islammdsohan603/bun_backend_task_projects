@@ -115,3 +115,30 @@ export const deleteUsers = async (
 		next(error)
 	}
 }
+
+export const updateUserController = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const id = Number(req.params.id)
+		const result = await userService.userUpdateServiec(id, req.body)
+		if (!result.ok) {
+			const statusCode = result.reason === "Not_Found" ? 404 : 409
+			res.status(statusCode).json({
+				success: false,
+				message: result.error,
+			})
+			return
+		}
+
+		res.status(200).json({
+			success: true,
+			message: "User Updated Successfully",
+			data: result.data,
+		})
+	} catch (error) {
+		next(error)
+	}
+}

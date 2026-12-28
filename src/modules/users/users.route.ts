@@ -10,3 +10,5 @@ usersRoute.get("/:id", usersController.getUserById)
 usersRoute.post("/", usersController.createUser)
 
 usersRoute.delete("/:id", usersController.deleteUsers)
+
+usersRoute.patch("/:id", usersController.updateUserController)
