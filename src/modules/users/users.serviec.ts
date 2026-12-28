@@ -1,5 +1,5 @@
-import type { NewUser } from "../../database/schema/users"
 import * as usersRepository from "./users.repository"
+import type { CreateInputType } from "./users.validation"
 
 // GET ALL USERS
 export const findAll = async () => {
@@ -12,7 +12,7 @@ export const findById = async (id: number) => {
 }
 
 // CREATE USER
-export const createUsers = async (payload: NewUser) => {
+export const createUsers = async (payload: CreateInputType) => {
 	// 1. Normalize email
 	const email = payload.email.trim().toLowerCase()
 
