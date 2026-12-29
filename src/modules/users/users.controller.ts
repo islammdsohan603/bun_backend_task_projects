@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express"
-
+import { sendResponse } from "../../utils/sendRequest"
 import * as userService from "./users.serviec"
 
 // GET ALL USERS
@@ -11,11 +11,13 @@ export const getAllUsers = async (
 	try {
 		const users = await userService.findAll()
 
-		return res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "Users fetched successfully",
 			data: users,
 		})
+		return
 	} catch (error) {
 		next(error)
 	}
@@ -31,26 +33,33 @@ export const getUserById = async (
 		const id = Number(req.params.id)
 
 		if (!Number.isInteger(id) || id <= 0) {
-			return res.status(400).json({
+			sendResponse(res, {
+				statusCode: 400,
 				success: false,
 				message: "Invalid user ID",
 			})
+			return
 		}
 
 		const user = await userService.findById(id)
 
 		if (!user) {
-			return res.status(404).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
 				message: "User not found",
 			})
+
+			return
 		}
 
-		return res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
-			message: "User fetched successfully",
+			message: "Users fetched successfully",
 			data: user,
 		})
+		return
 	} catch (error) {
 		next(error)
 	}
@@ -66,13 +75,17 @@ export const createUser = async (
 		const result = await userService.createUsers(req.body)
 
 		if (!result.ok) {
-			return res.status(409).json({
+			sendResponse(res, {
+				statusCode: 404,
 				success: false,
-				message: result.error,
+				message: "User create fileds!",
 			})
+
+			return
 		}
 
-		return res.status(201).json({
+		return sendResponse(res, {
+			statusCode: 201,
 			success: true,
 			message: "User created successfully",
 			data: result.data,
@@ -91,7 +104,8 @@ export const deleteUsers = async (
 		const id = Number(req.params.id)
 
 		if (!Number.isInteger(id) || id <= 0) {
-			return res.status(400).json({
+			return sendResponse(res, {
+				statusCode: 400,
 				success: false,
 				message: "Invaild user ID",
 			})
@@ -100,13 +114,15 @@ export const deleteUsers = async (
 		const user = await userService.deleteUsers(id)
 
 		if (!user) {
-			return res.status(404).json({
+			return sendResponse(res, {
+				statusCode: 404,
 				success: false,
 				message: "User not found!",
 			})
 		}
 
-		return res.status(200).json({
+		return sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "user delete successfully!",
 			data: user,
@@ -133,7 +149,8 @@ export const updateUserController = async (
 			return
 		}
 
-		res.status(200).json({
+		sendResponse(res, {
+			statusCode: 200,
 			success: true,
 			message: "User Updated Successfully",
 			data: result.data,
