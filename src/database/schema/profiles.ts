@@ -1,4 +1,4 @@
-import { integer, pgTable, text, varchar } from "drizzle-orm/pg-core"
+import { integer, pgTable, varchar } from "drizzle-orm/pg-core"
 import { usersTable } from "./users"
 
 export const profileTable = pgTable("profiles", {
@@ -9,7 +9,7 @@ export const profileTable = pgTable("profiles", {
 		})
 		.notNull()
 		.unique(),
-	bio: text(),
+	bio: varchar({ length: 255 }),
 	avaterUrl: varchar("avater_url", { length: 255 }),
 	address: varchar({ length: 255 }),
 })
