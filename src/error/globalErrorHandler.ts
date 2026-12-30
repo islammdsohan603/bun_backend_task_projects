@@ -1,8 +1,8 @@
-import {
+import type {
 	ErrorRequestHandler,
-	type NextFunction,
-	type Request,
-	type Response,
+	NextFunction,
+	Request,
+	Response,
 } from "express"
 
 export const globalErrorHandler = async (

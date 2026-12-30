@@ -125,7 +125,6 @@ export const deleteUsers = async (
 			statusCode: 200,
 			success: true,
 			message: "user delete successfully!",
-			data: user,
 		})
 	} catch (error) {
 		next(error)
