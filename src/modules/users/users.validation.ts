@@ -33,7 +33,7 @@ export const createUserSchema = z.strictObject({
 
 // Update User Validation
 export const updateUserSchema = createUserSchema
-	.partial()
+	.exactPartial()
 	.refine((data) => Object.keys(data).length > 0, {
 		error: "must be 1 filed updated",
 	})

@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm"
-import { db } from "../../database/db"
-import { type NewUser, usersTable } from "../../database/schema/users"
+import { db } from "@/database/db"
+import { type NewUser, usersTable } from "@/database/schema/users"
 
 export const findAllUsers = () => {
 	return db.select().from(usersTable)

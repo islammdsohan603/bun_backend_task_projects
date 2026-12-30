@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express"
-import { sendResponse } from "../../utils/sendRequest"
-import * as userService from "./users.serviec"
+import * as userService from "@/modules/users/users.serviec"
+import { sendResponse } from "@/utils/sendRequest"
 
 // GET ALL USERS
 export const getAllUsers = async (

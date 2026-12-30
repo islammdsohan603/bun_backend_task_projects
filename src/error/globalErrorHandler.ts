@@ -37,9 +37,6 @@ export const globalErrorHandler = (
 		return
 	}
 
-	// Console Error
-	console.error(err instanceof Error ? err.stack : err)
-
 	// Get Status Code
 	const statusCode = getStatusCode(err)
 
