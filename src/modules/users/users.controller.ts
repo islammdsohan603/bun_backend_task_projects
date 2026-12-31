@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express"
-import * as userService from "@/modules/users/users.serviec"
+import * as userService from "@/modules/users/users.service"
 import { sendResponse } from "@/utils/sendRequest"
 
 // GET ALL USERS
