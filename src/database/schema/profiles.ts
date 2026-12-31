@@ -1,4 +1,4 @@
-import { integer, pgTable, varchar } from "drizzle-orm/pg-core"
+import { integer, pgTable, timestamp, varchar } from "drizzle-orm/pg-core"
 import { usersTable } from "./users"
 
 export const profileTable = pgTable("profiles", {
@@ -12,6 +12,10 @@ export const profileTable = pgTable("profiles", {
 	bio: varchar({ length: 255 }),
 	avaterUrl: varchar("avater_url", { length: 255 }),
 	address: varchar({ length: 255 }),
+	dueDate: timestamp("due_date", { withTimezone: true }),
+	createdAt: timestamp("created_at", { withTimezone: true })
+		.notNull()
+		.defaultNow(),
 })
 
 export type Profile = typeof profileTable.$inferSelect
