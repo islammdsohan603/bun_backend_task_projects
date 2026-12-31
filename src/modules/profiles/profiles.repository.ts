@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm"
 import { db } from "@/database/db"
 import { profileTable } from "@/database/schema/profiles"
 import { usersTable } from "@/database/schema/users"
+import type { NewProfile } from "../../database/schema/profiles"
 
 export const findAllProfiles = () => {
 	return db.select().from(profileTable)
@@ -31,4 +32,14 @@ export const findProfilesBYUserEmail = async (email: string) => {
 		.where(eq(usersTable.email, email))
 
 	return profiles
+}
+
+export const createProfiles = async (data: NewProfile) => {
+	const profile = await db.insert(profileTable).values(data).returning()
+
+	if (!profile) {
+		throw new Error("Failed to profile createing")
+	}
+
+	return profile
 }
