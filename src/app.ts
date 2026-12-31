@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
 import { globalErrorHandler } from "@/error/globalErrorHandler"
+import { profileRoute } from "@/modules/profiles/profiles.route"
 import { usersRoute } from "@/modules/users/users.route"
 
 export const app = express()
@@ -27,7 +28,11 @@ app.get("/", (_req: Request, res: Response) => {
 	})
 })
 
+// user route
 app.use("/api/users", usersRoute)
+
+// profiles route
+app.use("/api/profile", profileRoute)
 
 // Not Found Middlerware
 app.use((_req: Request, res: Response) => {
