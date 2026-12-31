@@ -18,5 +18,5 @@ export const profileTable = pgTable("profiles", {
 		.defaultNow(),
 })
 
-export type Profile = typeof profileTable.$inferSelect
+export type CreateProfile = typeof profileTable.$inferSelect
 export type NewProfile = typeof profileTable.$inferInsert
