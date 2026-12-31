@@ -5,7 +5,7 @@ export const createProfileSchema = z.object({
 
 	bio: z.string().trim().max(255).optional(),
 
-	avatarUrl: z.string().trim().max(255).pipe(z.url()).optional(),
+	avaterUrl: z.string().trim().max(255).pipe(z.url()).optional(),
 
 	address: z.string().trim().max(255).optional(),
 })

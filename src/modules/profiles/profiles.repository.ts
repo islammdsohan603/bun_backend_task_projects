@@ -8,11 +8,11 @@ export const findAllProfiles = () => {
 	return db.select().from(profileTable)
 }
 
-export const findByIdProfiles = async (id: number) => {
+export const findByIdProfiles = async (userId: number) => {
 	const [userProfiles] = await db
 		.select()
 		.from(profileTable)
-		.where(eq(profileTable.id, id))
+		.where(eq(profileTable.userId, userId))
 
 	return userProfiles
 }

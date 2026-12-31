@@ -21,3 +21,31 @@ export const getAllProfiles = async (
 		next(error)
 	}
 }
+
+export const profileCreate = async (
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) => {
+	try {
+		const profile = await profileService.createProfilesService(req.body)
+
+		if (!profile) {
+			sendResponse(res, {
+				statusCode: 400,
+				success: false,
+				message: "Profile Create Error",
+			})
+			return
+		}
+
+		sendResponse(res, {
+			statusCode: 201,
+			success: true,
+			message: "Profile Create Successfull",
+			data: profile,
+		})
+	} catch (error) {
+		next(error)
+	}
+}
